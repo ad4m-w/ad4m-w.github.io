@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adam's Computer Service</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0c10;
+      --surface: #111318;
+      --surface2: #181c24;
+      --accent: #00e5ff;
+      --accent2: #ff6b35;
+      --text: #e8eaf0;
+      --muted: #7a8090;
+      --border: rgba(0,229,255,0.15);
+      --glow: 0 0 20px rgba(0,229,255,0.25);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Barlow', sans-serif;
+      font-weight: 400;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.6;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10,12,16,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex;
+      gap: 0.25rem;
+      align-items: center;
+    }
+
+    nav a {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 1rem 0.9rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+      border-bottom: 2px solid transparent;
+    }
+
+    nav a:hover, nav a.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .hero {
+      min-height: 92vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 4rem;
+      padding: 6rem 8vw 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      right: -10%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(0,229,255,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(0,229,255,0.08);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 0.35rem 0.8rem;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 6px var(--accent);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .hero h1 {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2.8rem, 5vw, 5rem);
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 span { color: var(--accent); display: block; }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+      line-height: 1.75;
+    }
+
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg);
+      font-family: 'Barlow', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.9rem 2rem;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.2s;
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+    }
+
+    .btn-primary:hover {
+      background: #fff;
+      box-shadow: var(--glow);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--accent);
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.9rem 2rem;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      background: rgba(0,229,255,0.05);
+    }
+
+    .hero-visual { display: flex; justify-content: center; align-items: center; }
+
+    .pc-diagram {
+      width: 320px;
+      height: 380px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+      box-shadow: inset 0 0 40px rgba(0,229,255,0.03), var(--glow);
+    }
+
+    .pc-diagram svg { width: 200px; height: 200px; opacity: 0.7; }
+
+    .scan-line {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      animation: scan 3s linear infinite;
+      opacity: 0.4;
+    }
+
+    @keyframes scan {
+      0% { top: 0; }
+      100% { top: 100%; }
+    }
+
+    .corner-tag {
+      position: absolute;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--accent);
+      opacity: 0.6;
+    }
+    .corner-tag.tl { top: 10px; left: 12px; }
+    .corner-tag.br { bottom: 10px; right: 12px; }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stat {
+      padding: 2.5rem 3rem;
+      border-right: 1px solid var(--border);
+      text-align: center;
+    }
+    .stat:last-child { border-right: none; }
+
+    .stat-num {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 2.8rem;
+      color: var(--accent);
+      display: block;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    section { padding: 6rem 8vw; }
+
+    .section-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-label::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    h2 {
+      font-weight: 900;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 3rem;
+      line-height: 1.1;
+    }
+
+    .services { background: var(--surface); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .service-card {
+      background: var(--surface);
+      padding: 2.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+
+    .service-card:hover { background: var(--surface2); }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+
+    .service-card:hover::before { transform: scaleX(1); }
+
+    .service-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+
+    .service-card h3 {
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .service-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+
+    .service-num {
+      position: absolute;
+      top: 1.5rem; right: 1.5rem;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--border);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: var(--glow);
+    }
+
+    .project-card .tag {
+      display: inline-block;
+      background: rgba(0,229,255,0.08);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      padding: 0.2rem 0.6rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .project-card h3 {
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .project-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.75; }
+
+    .project-tech { margin-top: 1.25rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+    .tech-pill {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--muted);
+      border: 1px solid rgba(255,255,255,0.07);
+      padding: 0.2rem 0.6rem;
+      letter-spacing: 0.05em;
+    }
+
+    .why { background: var(--surface); }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .why-list { list-style: none; display: flex; flex-direction: column; gap: 1.25rem; }
+
+    .why-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.25rem 1.5rem;
+      background: var(--bg);
+      border-left: 2px solid var(--accent);
+    }
+
+    .why-list li::before {
+      content: '▸';
+      color: var(--accent);
+      font-size: 0.8rem;
+      margin-top: 0.1rem;
+      flex-shrink: 0;
+    }
+
+    .why-list li span { font-size: 0.9rem; color: var(--muted); }
+    .why-list li strong { display: block; color: var(--text); font-weight: 600; margin-bottom: 0.2rem; }
+
+    .terminal {
+      background: #050608;
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.78rem;
+      line-height: 2;
+      color: #5a6070;
+    }
+
+    .terminal .prompt { color: var(--accent); }
+    .terminal .output { color: #8fbc8f; }
+    .terminal .comment { color: #4a5060; }
+
+    .terminal-title {
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+    }
+
+    .cta-section {
+      text-align: center;
+      padding: 8rem 8vw;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 800px; height: 400px;
+      background: radial-gradient(ellipse, rgba(0,229,255,0.04) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-section h2 { font-size: clamp(2.5rem, 4vw, 4rem); margin-bottom: 1rem; }
+
+    .cta-section p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 3rem;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 2rem 8vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer p {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    footer a { color: var(--accent); text-decoration: none; }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding: 4rem 5vw 3rem; }
+      .hero-visual { display: none; }
+      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+      .stat { border-right: none; border-bottom: 1px solid var(--border); }
+      .services-grid { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      section { padding: 4rem 5vw; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="projects.html">Projects</a>
+    <a href="resume.html">Resume</a>
+    <a href="https://www.linkedin.com/in/adam-waszczyszak-10b348198/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="https://github.com/ad4m-w" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a class="active" href="business.html" style="margin-left:auto;">PC Service</a>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-content fade-in">
+      <div class="hero-badge">NOW ACCEPTING PROJECTS</div>
+      <h1>Adam's PC<span>Computer Service</span></h1>
+      <p>Premium custom PC builds, IT support, server-grade implementations and more — engineered with precision, priced with purpose.</p>
+      <div class="hero-cta">
+        <a href="mailto:adamsnypcservice@gmail.com" class="btn-primary">Get a Quote</a>
+        <a href="#services" class="btn-secondary">View Services</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="pc-diagram">
+        <div class="scan-line"></div>
+        <span class="corner-tag tl">SYS/READY</span>
+        <span class="corner-tag br">v2.0.26</span>
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="10" width="80" height="80" rx="2" stroke="#00e5ff" stroke-width="0.8" opacity="0.4"/>
+          <rect x="35" y="35" width="30" height="30" rx="1" stroke="#00e5ff" stroke-width="1.2"/>
+          <rect x="40" y="40" width="20" height="20" rx="1" fill="rgba(0,229,255,0.08)" stroke="#00e5ff" stroke-width="0.6"/>
+          <text x="50" y="53" text-anchor="middle" font-family="Share Tech Mono" font-size="5" fill="#00e5ff" opacity="0.8">CPU</text>
+          <rect x="70" y="20" width="6" height="25" rx="1" stroke="#00e5ff" stroke-width="0.7" opacity="0.5"/>
+          <rect x="78" y="20" width="6" height="25" rx="1" stroke="#00e5ff" stroke-width="0.7" opacity="0.5"/>
+          <rect x="15" y="60" width="45" height="12" rx="1" stroke="#ff6b35" stroke-width="0.8" opacity="0.6"/>
+          <text x="37" y="68" text-anchor="middle" font-family="Share Tech Mono" font-size="4" fill="#ff6b35" opacity="0.8">GPU</text>
+          <rect x="15" y="15" width="16" height="5" rx="0.5" stroke="#00e5ff" stroke-width="0.5" opacity="0.4"/>
+          <rect x="70" y="55" width="16" height="5" rx="0.5" stroke="#00e5ff" stroke-width="0.5" opacity="0.4"/>
+          <line x1="37" y1="35" x2="23" y2="20" stroke="#00e5ff" stroke-width="0.3" opacity="0.3"/>
+          <line x1="65" y1="50" x2="70" y2="50" stroke="#00e5ff" stroke-width="0.3" opacity="0.3"/>
+          <line x1="50" y1="65" x2="50" y2="72" stroke="#ff6b35" stroke-width="0.3" opacity="0.3"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat fade-in">
+      <span class="stat-num">100%</span>
+      <span class="stat-label">Quality Parts</span>
+    </div>
+    <div class="stat fade-in">
+      <span class="stat-num">3</span>
+      <span class="stat-label">Service Areas</span>
+    </div>
+    <div class="stat fade-in">
+      <span class="stat-num">IT</span>
+      <span class="stat-label">Professional Background</span>
+    </div>
+    <div class="stat fade-in">
+      <span class="stat-num">&#8734;</span>
+      <span class="stat-label">Dedication</span>
+    </div>
+  </div>
+
+  <section class="services" id="services">
+    <div class="section-label">What We Do</div>
+    <h2>Services</h2>
+    <div class="services-grid">
+      <div class="service-card fade-in">
+        <span class="service-num">01</span>
+        <span class="service-icon">&#128421;</span>
+        <h3>Custom PC Builds</h3>
+        <p>From gaming rigs to workstations, every build is hand-selected with premium components and assembled with care. We match hardware to your exact needs and budget — no filler parts, no cutting corners.</p>
+      </div>
+      <div class="service-card fade-in">
+        <span class="service-num">02</span>
+        <span class="service-icon">&#128737;</span>
+        <h3>IT Support, Optimization &amp; Security</h3>
+        <p>Troubleshooting, tune-ups, malware removal, and system hardening for home and small business users. Your machine running slow? Worried about threats? We diagnose, clean, and lock things down right.</p>
+      </div>
+      <div class="service-card fade-in">
+        <span class="service-num">03</span>
+        <span class="service-icon">&#128452;</span>
+        <h3>Server &amp; Home Lab Setup</h3>
+        <p>Need a NAS, media server, or enterprise-grade home lab? Backed by real-world Windows Server 2022 and TrueNAS experience — storage, redundancy, and services configured right.</p>
+      </div>
+      <div class="service-card fade-in">
+        <span class="service-num">04</span>
+        <span class="service-icon">&#128295;</span>
+        <h3>Upgrades &amp; Repairs</h3>
+        <p>Adding RAM, swapping GPUs, replacing drives, or diagnosing issues — don't replace what can be upgraded. We diagnose and fix, saving you money and your data.</p>
+      </div>
+      <div class="service-card fade-in">
+        <span class="service-num">05</span>
+        <span class="service-icon">&#128225;</span>
+        <h3>Network &amp; Connectivity</h3>
+        <p>Home networks, FTP and file sharing setups, and remote access configurations. Built on the same infrastructure that powers a personal always-on home lab.</p>
+      </div>
+      <div class="service-card fade-in">
+        <span class="service-num">06</span>
+        <span class="service-icon">&#128190;</span>
+        <h3>Backup &amp; Data Solutions</h3>
+        <p>SMB shares, automated backup scripts, and redundant storage setups. Your data matters — we help make sure it's never at risk.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="section-label">Proof of Work</div>
+    <h2>Featured Projects</h2>
+    <div class="projects-grid">
+      <div class="project-card fade-in">
+        <span class="tag">Infrastructure</span>
+        <h3>Home Server / Lab</h3>
+        <p>Repurposed HP workstation running Windows Server 2022 with mirrored storage, Jellyfin media streaming, FTP, TeamSpeak VOIP, custom iCloud backup scripts via SMB, and a household audio streaming system.</p>
+        <div class="project-tech">
+          <span class="tech-pill">Windows Server 2022</span>
+          <span class="tech-pill">Python</span>
+          <span class="tech-pill">SMB</span>
+          <span class="tech-pill">Jellyfin</span>
+          <span class="tech-pill">FTP</span>
+        </div>
+      </div>
+      <div class="project-card fade-in">
+        <span class="tag">Automation</span>
+        <h3>IT Master Script Suite</h3>
+        <p>A full PowerShell automation library developed for an IT Specialist role — covering kiosk setup, new-staff onboarding, office computer provisioning, and more. Later extended with Python for greater versatility.</p>
+        <div class="project-tech">
+          <span class="tech-pill">PowerShell</span>
+          <span class="tech-pill">Python</span>
+          <span class="tech-pill">Selenium</span>
+          <span class="tech-pill">CSV Automation</span>
+        </div>
+      </div>
+      <div class="project-card fade-in">
+        <span class="tag">Python</span>
+        <h3>IT Tooling &amp; Scripts</h3>
+        <p>Roster input automation via Selenium and CSV, HTML email signature generation for new staff, ticketing system scrapers, and GUI-wrapped tools to enable non-technical team members to run scripts independently.</p>
+        <div class="project-tech">
+          <span class="tech-pill">Python</span>
+          <span class="tech-pill">Selenium</span>
+          <span class="tech-pill">Tkinter GUI</span>
+          <span class="tech-pill">Web Scraping</span>
+        </div>
+      </div>
+      <div class="project-card fade-in">
+        <span class="tag">Web Dev</span>
+        <h3>This Website</h3>
+        <p>A personal portfolio site built with HTML and CSS from scratch. Hosted on GitHub Pages to keep the server off the public internet. Focused on clean, maintainable code and proper structure.</p>
+        <div class="project-tech">
+          <span class="tech-pill">HTML</span>
+          <span class="tech-pill">CSS</span>
+          <span class="tech-pill">GitHub Pages</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="why" id="why">
+    <div class="why-grid">
+      <div class="fade-in">
+        <div class="section-label">Why Choose Us</div>
+        <h2>Built by someone who lives in this stuff.</h2>
+        <ul class="why-list">
+          <li><span><strong>Real IT Experience</strong>Backed by professional IT Specialist experience — not just hobbyist tinkering.</span></li>
+          <li><span><strong>Only Quality Parts</strong>Every component is carefully chosen. No compromises on the hardware that matters.</span></li>
+          <li><span><strong>Honest Pricing</strong>Competitive and transparent. You'll know exactly what you're paying for and why.</span></li>
+          <li><span><strong>Attention to Detail</strong>The same care that goes into running a production home server goes into every build.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="section-label" style="justify-content:center;">Get Started</div>
+    <h2>Let's Build Something.</h2>
+    <p>Ready for a custom build, an upgrade, or a server setup? Reach out and let's talk specs.</p>
+    <a href="mailto:adamsnypcservice@gmail.com" class="btn-primary">Contact Adam &#8594;</a>
+  </section>
+
+  <footer>
+    <p>&#169; 2026 Adam's Computer Service &mdash; <a href="index.html">adamwasz.com</a></p>
+    <p>Built with care. Every component matters.</p>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
